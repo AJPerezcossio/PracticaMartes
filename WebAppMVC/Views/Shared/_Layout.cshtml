@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - WebAppMVC</title>
+    <title>@ViewData["Title"] - Mi app</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/WebAppMVC.styles.css" asp-append-version="true" />
@@ -13,68 +13,78 @@
 </head>
 <body class="d-flex flex-column min-vh-100">
     <header class="modern-header">
-        <nav class="navbar navbar-expand-lg">
+        <nav class="navbar navbar-expand-lg navbar-dark">
             <div class="container">
                 <a class="navbar-brand modern-brand" asp-area="" asp-controller="Home" asp-action="Index">
                     <div class="brand-content">
-                        <i class="fas fa-tasks brand-icon"></i>
-                        <span class="brand-text">WebAppMVC</span>
-                        <small class="brand-subtitle">Gestión de Artesanías</small>
+                        <i class="fas fa-hands-crafting brand-icon"></i>
+                        <div class="brand-text-container">
+                            <span class="brand-text">ArtesaníasApp</span>
+                            <small class="brand-subtitle">Gestión Creativa</small>
+                        </div>
                     </div>
                 </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="navbar-collapse collapse d-lg-inline-flex justify-content-between">
-                    <ul class="navbar-nav gap-3 ms-5 mt-2 mt-md-0">
+                    <ul class="navbar-nav gap-2 ms-4 mt-2 mt-md-0">
                         <li class="nav-item">
                             <a class="nav-link modern-nav-link" asp-area="" asp-controller="Home" asp-action="Index">
-                                <i class="fas fa-home me-1"></i>
+                                <i class="fas fa-home me-2"></i>
                                 <span>Inicio</span>
                             </a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link modern-nav-link" asp-area="" asp-controller="Producto" asp-action="Index">
-                                <i class="fas fa-plus-circle me-1"></i>
+                                <i class="fas fa-box-open me-2"></i>
                                 <span>Productos</span>
                             </a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link modern-nav-link" asp-area="" asp-controller="Cliente" asp-action="Index">
-                                <i class="fas fa-users me-1"></i>
+                                <i class="fas fa-users me-2"></i>
                                 <span>Clientes</span>
                             </a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link modern-nav-link" asp-area="" asp-controller="Pedido" asp-action="Index">
-                                <i class="fas fa-truck me-1"></i>
+                                <i class="fas fa-truck me-2"></i>
                                 <span>Pedidos</span>
                             </a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link modern-nav-link" asp-area="" asp-controller="DetallePedido" asp-action="Index">
-                                <i class="fas fa-cart-shopping me-1"></i>
+                                <i class="fas fa-list-ul me-2"></i>
                                 <span>Detalles</span>
                             </a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link modern-nav-link" asp-area="" asp-controller="Home" asp-action="Privacy">
-                                <i class="fas fa-shield-alt me-1"></i>
+                                <i class="fas fa-shield-alt me-2"></i>
                                 <span>Privacidad</span>
                             </a>
                         </li>
+                    </ul>
+                    <ul class="navbar-nav ms-auto gap-2">
                         @if (User.Identity.IsAuthenticated)
                         {
                             <li class="nav-item">
-                                <span class="navbar-text me-3 modern-nav-link">
-                                    Hola, @User.FindFirst("NombreCompleto")?.Value
-                                    <span class="badge bg-primary">@User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value</span>
-                                </span>
+                                <div class="user-info">
+                                    <span class="navbar-text me-3 modern-nav-link">
+                                        <i class="fas fa-user-circle me-1"></i>
+                                        <span class="user-name">@User.FindFirst("NombreCompleto")?.Value</span>
+                                        <span class="badge user-badge">@User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value</span>
+                                    </span>
+                                </div>
                             </li>
                             <li class="nav-item">
                                 <form method="post" asp-controller="Account" asp-action="Logout" class="d-inline">
-                                    <button type="submit" class="btn btn-link nav-link modern-nav-link">Cerrar sesión</button>
+                                    <button type="submit" class="btn btn-logout">
+                                        <i class="fas fa-sign-out-alt me-1"></i>
+                                        Cerrar sesión
+                                    </button>
                                 </form>
                             </li>
                         }
@@ -82,13 +92,13 @@
                         {
                             <li class="nav-item">
                                 <a class="nav-link modern-nav-link" asp-controller="Account" asp-action="Login">
-                                    <i class="fas fa-right-to-bracket me-1"></i>
+                                    <i class="fas fa-right-to-bracket me-2"></i>
                                     <span>Iniciar sesión</span>
                                 </a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link modern-nav-link" asp-controller="Account" asp-action="Register">
-                                    <i class="fas fa-user-plus me-1"></i>
+                                    <i class="fas fa-user-plus me-2"></i>
                                     <span>Registrarse</span>
                                 </a>
                             </li>
@@ -111,15 +121,15 @@
                 <div class="row align-items-center">
                     <div class="col-md-6">
                         <div class="footer-brand">
-                            <i class="fas fa-tasks me-2"></i>
-                            <strong>WebAppMVC</strong>
-                            <span class="ms-2 text-muted">- Sistema de Gestión de Artesanías</span>
+                            <i class="fas fa-hands-crafting me-2"></i>
+                            <strong>ArtesaníasApp</strong>
+                            <span class="ms-2">Sistema de Gestión de Artesanías</span>
                         </div>
                     </div>
                     <div class="col-md-6 text-md-end">
                         <div class="footer-links">
-                            <span class="text-muted">&copy; 2025 - Todos los derechos reservados</span>
-                            <span class="mx-2 text-muted">|</span>
+                            <span>&copy; 2025 - Todos los derechos reservados</span>
+                            <span class="mx-2">|</span>
                             <a asp-area="" asp-controller="Home" asp-action="Privacy" class="footer-link">
                                 <i class="fas fa-shield-alt me-1"></i>Política de Privacidad
                             </a>
@@ -134,5 +144,197 @@
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
+
+    <style>
+        /* Variables de colores */
+        :root {
+            --primary-color: #8B4513;
+            --secondary-color: #D2691E;
+            --accent-color: #CD853F;
+            --light-color: #FAEBD7;
+            --dark-color: #5D4037;
+            --text-light: #FFFFFF;
+            --text-dark: #333333;
+        }
+
+        /* Estilos del header */
+        .modern-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar {
+            padding: 0.5rem 0;
+        }
+
+        /* Estilos de la marca */
+        .modern-brand {
+            padding: 0.5rem 0;
+        }
+
+        .brand-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            font-size: 2.2rem;
+            color: var(--light-color);
+            background: rgba(255, 255, 255, 0.15);
+            padding: 10px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .brand-text-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-light);
+            line-height: 1.2;
+        }
+
+        .brand-subtitle {
+            font-size: 0.75rem;
+            color: var(--light-color);
+            opacity: 0.9;
+            font-weight: 400;
+            margin-top: 2px;
+        }
+
+        /* Estilos de los enlaces de navegación */
+        .modern-nav-link {
+            color: var(--text-light) !important;
+            font-weight: 500;
+            padding: 0.75rem 1rem !important;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            margin: 0 2px;
+        }
+
+        .modern-nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+            color: var(--light-color) !important;
+        }
+
+        .modern-nav-link.active {
+            background-color: rgba(255, 255, 255, 0.2);
+            font-weight: 600;
+        }
+
+        /* Botón de logout */
+        .btn-logout {
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: var(--text-light);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-logout:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* Información del usuario */
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-name {
+            font-weight: 500;
+        }
+
+        .user-badge {
+            background: linear-gradient(135deg, var(--accent-color) 0%, var(--secondary-color) 100%);
+            border: none;
+            font-size: 0.75rem;
+            padding: 0.35rem 0.7rem;
+            margin-left: 0.5rem;
+        }
+
+        /* Botón toggler personalizado */
+        .custom-toggler {
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            padding: 0.25rem 0.5rem;
+        }
+
+        .custom-toggler .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 255, 255, 0.8)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        /* Estilos del footer */
+        .modern-footer {
+            background: linear-gradient(135deg, var(--dark-color) 0%, var(--primary-color) 100%);
+            color: var(--text-light);
+            padding: 1.5rem 0;
+            margin-top: 2rem;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            font-size: 1.1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .footer-link {
+            color: var(--light-color) !important;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--accent-color) !important;
+            text-decoration: underline;
+        }
+
+        
+
+            .modern-nav-link {
+                padding: 0.75rem !important;
+                margin: 2px 0;
+            }
+
+            .brand-content {
+                gap: 8px;
+            }
+
+            .brand-text {
+                font-size: 1.3rem;
+            }
+
+            .footer-links {
+                justify-content: flex-start;
+                margin-top: 1rem;
+            }
+        }
+
+        
+
+            .footer-links {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+        }
+    </style>
 </body>
 </html>

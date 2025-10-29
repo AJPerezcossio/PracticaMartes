@@ -2,41 +2,414 @@
     ViewData["Title"] = "Registrarse";
 }
 
-<div class="row justify-content-center">
-    <div class="col-md-6">
-        <div class="card shadow">
-            <div class="card-header bg-success text-white">
-                <h2>📝 Crear Cuenta</h2>
-            </div>
-            <div class="card-body">
-                <div asp-validation-summary="All" class="text-danger"></div>
-                <form method="post" asp-action="Register">
-                    <div class="mb-3">
-                        <label for="nombreCompleto" class="form-label">Nombre Completo</label>
-                        <input type="text" class="form-control" id="nombreCompleto" name="nombreCompleto" required>
+<div class="container-fluid py-5">
+    <div class="row justify-content-center">
+        <div class="col-xl-5 col-lg-6 col-md-8">
+            <div class="card register-card shadow-lg border-0">
+                <div class="card-header register-header text-center py-4">
+                    <div class="register-icon">
+                        <i class="fas fa-user-plus"></i>
                     </div>
-                    <div class="mb-3">
-                        <label for="email" class="form-label">Correo Electrónico</label>
-                        <input type="email" class="form-control" id="email" name="email" required>
+                    <h1 class="register-title">Crear Cuenta</h1>
+                    <p class="register-subtitle">Únete a nuestra comunidad de artesanías</p>
+                </div>
+
+                <div class="card-body p-5">
+                    <div asp-validation-summary="All" class="alert alert-danger rounded-3"></div>
+
+                    <form method="post" asp-action="Register" class="needs-validation" novalidate>
+                        <!-- Nombre Completo -->
+                        <div class="form-group mb-4">
+                            <label for="nombreCompleto" class="form-label fw-bold">
+                                <i class="fas fa-user me-2 text-primary"></i>Nombre Completo
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0">
+                                    <i class="fas fa-id-card text-muted"></i>
+                                </span>
+                                <input type="text" class="form-control form-control-lg border-start-0"
+                                       id="nombreCompleto" name="nombreCompleto"
+                                       placeholder="Ingresa tu nombre completo" required>
+                            </div>
+                            <div class="form-text text-muted mt-1">
+                                <i class="fas fa-info-circle me-1"></i>Ingresa tu nombre y apellidos
+                            </div>
+                        </div>
+
+                        <!-- Correo Electrónico -->
+                        <div class="form-group mb-4">
+                            <label for="email" class="form-label fw-bold">
+                                <i class="fas fa-envelope me-2 text-primary"></i>Correo Electrónico
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0">
+                                    <i class="fas fa-at text-muted"></i>
+                                </span>
+                                <input type="email" class="form-control form-control-lg border-start-0"
+                                       id="email" name="email"
+                                       placeholder="tu.correo@ejemplo.com" required>
+                            </div>
+                            <div class="form-text text-muted mt-1">
+                                <i class="fas fa-shield me-1"></i>Tu correo está seguro con nosotros
+                            </div>
+                        </div>
+
+                        <!-- Fecha de Nacimiento -->
+                        <div class="form-group mb-4">
+                            <label for="fechaNacimiento" class="form-label fw-bold">
+                                <i class="fas fa-calendar-alt me-2 text-primary"></i>Fecha de Nacimiento
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0">
+                                    <i class="fas fa-birthday-cake text-muted"></i>
+                                </span>
+                                <input type="date" class="form-control form-control-lg border-start-0"
+                                       id="fechaNacimiento" name="fechaNacimiento" required>
+                            </div>
+                            <div class="form-text text-muted mt-1">
+                                <i class="fas fa-user-check me-1"></i>Debes ser mayor de 18 años
+                            </div>
+                        </div>
+
+                        <!-- Contraseña -->
+                        <div class="form-group mb-4">
+                            <label for="password" class="form-label fw-bold">
+                                <i class="fas fa-lock me-2 text-primary"></i>Contraseña
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0">
+                                    <i class="fas fa-key text-muted"></i>
+                                </span>
+                                <input type="password" class="form-control form-control-lg border-start-0"
+                                       id="password" name="password"
+                                       placeholder="Crea una contraseña segura" required>
+                                <button type="button" class="btn btn-outline-secondary toggle-password"
+                                        data-target="password">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="password-strength mt-2">
+                                <div class="progress" style="height: 6px;">
+                                    <div class="progress-bar" role="progressbar" style="width: 0%"></div>
+                                </div>
+                                <small class="form-text text-muted mt-1">
+                                    <i class="fas fa-info-circle me-1"></i>Mínimo 6 caracteres
+                                </small>
+                            </div>
+                        </div>
+
+                        <!-- Términos y Condiciones -->
+                        <div class="form-check mb-4">
+                            <input class="form-check-input" type="checkbox" id="terminos" required>
+                            <label class="form-check-label" for="terminos">
+                                Acepto los <a href="#" class="text-decoration-none">términos y condiciones</a>
+                                y la <a href="#" class="text-decoration-none">política de privacidad</a>
+                            </label>
+                        </div>
+
+                        <!-- Botón de Registro -->
+                        <button type="submit" class="btn btn-primary btn-register w-100 py-3 mb-4">
+                            <i class="fas fa-user-plus me-2"></i>
+                            <span class="fw-bold">Crear Mi Cuenta</span>
+                        </button>
+                    </form>
+
+                    <!-- Separador -->
+                    <div class="text-center mb-4">
+                        <div class="divider">
+                            <span class="divider-text">¿Ya eres miembro?</span>
+                        </div>
                     </div>
-                    <div class="mb-3">
-                        <label for="fechaNacimiento" class="form-label">Fecha de Nacimiento</label>
-                        <input type="date" class="form-control" id="fechaNacimiento" name="fechaNacimiento" required>
-                        <small class="form-text text-muted">
-                            Mínimo 6 caracteres
-                        </small>
+
+                    <!-- Enlace a Login -->
+                    <div class="text-center">
+                        <a asp-action="Login" class="btn btn-outline-primary btn-lg w-100 py-2">
+                            <i class="fas fa-sign-in-alt me-2"></i>
+                            Iniciar Sesión
+                        </a>
                     </div>
-                    <div class="mb-3">
-                        <label for="password" class="form-label">Contraseña</label>
-                        <input type="password" class="form-control" id="password" name="password" required>
-                    </div>
-                    <button type="submit" class="btn btn-success w-100">Registrarse</button>
-                </form>
-                <hr>
-                <p class="text-center mb-0">
-                    ¿Ya tienes cuenta? <a asp-action="Login">Inicia sesión aquí</a>
-                </p>
+                </div>
             </div>
         </div>
     </div>
 </div>
+
+@section Scripts {
+    <script>
+        // Toggle para mostrar/ocultar contraseña
+        document.querySelectorAll('.toggle-password').forEach(button => {
+            button.addEventListener('click', function() {
+                const target = this.getAttribute('data-target');
+                const input = document.getElementById(target);
+                const icon = this.querySelector('i');
+
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    icon.classList.remove('fa-eye');
+                    icon.classList.add('fa-eye-slash');
+                } else {
+                    input.type = 'password';
+                    icon.classList.remove('fa-eye-slash');
+                    icon.classList.add('fa-eye');
+                }
+            });
+        });
+
+        // Validación de fortaleza de contraseña
+        document.getElementById('password').addEventListener('input', function() {
+            const password = this.value;
+            const progressBar = document.querySelector('.password-strength .progress-bar');
+            let strength = 0;
+
+            if (password.length >= 6) strength += 25;
+            if (password.match(/[a-z]/) && password.match(/[A-Z]/)) strength += 25;
+            if (password.match(/\d/)) strength += 25;
+            if (password.match(/[^a-zA-Z\d]/)) strength += 25;
+
+            progressBar.style.width = strength + '%';
+
+            // Cambiar color según la fortaleza
+            if (strength < 50) {
+                progressBar.className = 'progress-bar bg-danger';
+            } else if (strength < 75) {
+                progressBar.className = 'progress-bar bg-warning';
+            } else {
+                progressBar.className = 'progress-bar bg-success';
+            }
+        });
+
+        // Validación del formulario
+        const forms = document.querySelectorAll('.needs-validation');
+        Array.from(forms).forEach(form => {
+            form.addEventListener('submit', event => {
+                if (!form.checkValidity()) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+                form.classList.add('was-validated');
+            }, false);
+        });
+    </script>
+}
+
+<style>
+    .register-card {
+        border-radius: 20px;
+        border: none;
+        overflow: hidden;
+        background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    }
+
+    .register-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-bottom: none;
+        color: white;
+        padding: 2.5rem 2rem !important;
+    }
+
+    .register-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        background: rgba(255, 255, 255, 0.2);
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+    }
+
+    .register-title {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    .register-subtitle {
+        font-size: 1rem;
+        opacity: 0.9;
+        margin-bottom: 0;
+    }
+
+    .form-group {
+        position: relative;
+    }
+
+    .form-label {
+        font-size: 1rem;
+        margin-bottom: 0.75rem;
+        color: #495057;
+    }
+
+    .form-control {
+        border: 2px solid #e9ecef;
+        border-radius: 12px;
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+
+    .form-control-lg {
+        padding: 1rem 1.25rem;
+        font-size: 1.1rem;
+    }
+
+    .input-group-text {
+        background-color: #f8f9fa;
+        border: 2px solid #e9ecef;
+        border-right: none;
+    }
+
+    .btn-register {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        border-radius: 12px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .btn-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-register:active {
+            transform: translateY(0);
+        }
+
+    .btn-outline-primary {
+        border: 2px solid #667eea;
+        color: #667eea;
+        border-radius: 12px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+        .btn-outline-primary:hover {
+            background-color: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    .toggle-password {
+        border: 2px solid #e9ecef;
+        border-left: none;
+        background-color: #f8f9fa;
+        transition: all 0.3s ease;
+    }
+
+        .toggle-password:hover {
+            background-color: #e9ecef;
+        }
+
+    .password-strength .progress {
+        border-radius: 10px;
+        background-color: #e9ecef;
+    }
+
+    .password-strength .progress-bar {
+        border-radius: 10px;
+        transition: all 0.3s ease;
+    }
+
+    .divider {
+        position: relative;
+        text-align: center;
+        margin: 2rem 0;
+    }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #e9ecef;
+        }
+
+    .divider-text {
+        background: white;
+        padding: 0 1rem;
+        color: #6c757d;
+        font-size: 0.9rem;
+    }
+
+    .form-check-input:checked {
+        background-color: #667eea;
+        border-color: #667eea;
+    }
+
+    .form-check-label {
+        font-size: 0.9rem;
+        color: #6c757d;
+    }
+
+        .form-check-label a {
+            color: #667eea;
+            font-weight: 500;
+        }
+
+            .form-check-label a:hover {
+                color: #764ba2;
+                text-decoration: underline;
+            }
+
+    .alert-danger {
+        border-radius: 12px;
+        border: none;
+        background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+        color: #721c24;
+    }
+
+    /* Animaciones */
+   
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    }
+
+    .register-card {
+        animation: fadeInUp 0.6s ease-out;
+    }
+
+    /* Responsive */
+   
+
+    {
+        padding: 1rem;
+    }
+
+    .register-card {
+        margin: 1rem 0;
+    }
+
+    .register-header {
+        padding: 2rem 1.5rem !important;
+    }
+
+    .card-body {
+        padding: 2rem 1.5rem !important;
+    }
+
+    .register-title {
+        font-size: 1.75rem;
+    }
+
+    }
+</style>
